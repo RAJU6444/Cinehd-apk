@@ -22,6 +22,13 @@ jobs:
           distribution: temurin
           java-version: '17'
 
+      - name: Setup Android SDK
+        uses: android-actions/setup-android@v4
+
+      - name: Install Android SDK Packages
+        run: |
+          sdkmanager "platforms;android-34" "build-tools;34.0.0"
+
       - name: Extract Android Project
         run: |
           unzip -o CineHubTV_Test_Project.zip -d project
@@ -30,10 +37,6 @@ jobs:
         uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: '8.7'
-
-      - name: Install Android SDK
-        run: |
-          sdkmanager "platforms;android-34" "build-tools;34.0.0"
 
       - name: Build APK
         working-directory: project
