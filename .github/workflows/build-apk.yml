@@ -1,4 +1,4 @@
-name: Build CineHub TV APK
+name: Build CineHub TV 2.1
 
 on:
   workflow_dispatch:
@@ -30,7 +30,8 @@ jobs:
           sdkmanager "platforms;android-34" "build-tools;34.0.0"
 
       - name: Extract Android Project
-        unzip -o CineHubTV_V2_1.zip -d project
+        run: |
+          unzip -o CineHubTV_V2_1.zip -d project
 
       - name: Setup Gradle
         uses: gradle/actions/setup-gradle@v4
@@ -44,11 +45,11 @@ jobs:
       - name: Prepare APK
         run: |
           mkdir -p output
-          cp project/app/build/outputs/apk/debug/app-debug.apk output/CineHubTV-Test.apk
+          cp project/app/build/outputs/apk/debug/app-debug.apk output/CineHubTV-V2.1.apk
 
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
-          name: CineHubTV-APK
-          path: output/CineHubTV-Test.apk
+          name: CineHubTV-V2.1
+          path: output/CineHubTV-V2.1.apk
           if-no-files-found: error
